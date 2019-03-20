@@ -44,7 +44,8 @@
 
 
 
-### `direct_messages` (*possibly can combine this table into channels under a boolean, `dm?`*)
+### `direct_messages` 
+(*possibly can combine this table into channels under a boolean, `dm?`*)
 |column name|data type|details| 
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
@@ -58,7 +59,8 @@
 
 
 
-### `messages` (*makes me think combining DM and Channel tables is more plausible, not sure if it make sense to add another row for dm_id*)
+### `messages` 
+(*`channel_id` makes me think combining DM and Channel tables is more plausible, not sure if it make sense to add another row for dm_id*)
 |column name|data type|details| 
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
@@ -96,7 +98,8 @@
 
 
 
-### `user_dms` (*however, without another table, we won't be able to tell which users are in which dm's, not necessary for channels because all channels in a workspace will be available to all of the users*)
+### `user_dms` 
+(*however, without another table, we won't be able to tell which users are in which dm's, not necessary for channels because all channels in a workspace will be available to all of the users*)
 |column name|data type|details| 
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
