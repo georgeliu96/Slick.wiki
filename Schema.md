@@ -106,13 +106,16 @@
 |column name|data type|details| 
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
+|`workspace_id`|`integer`|not null, index|
 |`user_id`|`integer`| not null, indexed| 
 |`dm_id`|`integer`| not null, indexed| 
 |`created_at`|`datetime`|not null|
 |`updated_at`|`datetime`|not null|
 
+* `workspace_id` references `workspaces` (*need this to know which workspace this dm belongs to, maybe?*)
 * `user_id` references `users` 
 * `dm_id` references `direct_messages` 
+* index on `workspace_id`
 * index on `[:user_id, :dm_id], unique: true` 
 * index on `user_id` 
 * index on `dm_id` 
