@@ -6,6 +6,7 @@
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
 |`username`|`string`|not null|
+|`user_image_url`|`string`|not null|
 |`email`|`string`|not null, indexed, unique|
 |`password_digest`|`string`|not null|
 |`session_token`|`string`|not null, indexed, unique|
@@ -35,23 +36,9 @@
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
 |`name`|`string`|not null|
-|`workspace_id`|`integer`|not null, indexed|
-|`created_at`|`datetime`|not null|
-|`updated_at`|`datetime`|not null|
-
-* `workspace_id` references `workspaces`
-* index on `workspace_id`
-
-
-
-### `direct_messages` 
-(*possibly can combine this table into channels under a boolean, `dm?`*)
-
-|column name|data type|details| 
-|:---------:|:-------:|-----|
-|`id`|`integer`| not null, primary key|
-|`name`|`string`|not null|
-|`workspace_id`|`integer`|not null, indexed|
+|`description`|`string`|not null|
+|`direct_message?`|`boolean`|not null| 
+|`workspace_id`|`integer`|not null, indexed, foreign key|
 |`created_at`|`datetime`|not null|
 |`updated_at`|`datetime`|not null|
 
@@ -61,14 +48,12 @@
 
 
 ### `messages` 
-(*`channel_id` makes me think combining DM and Channel tables is more plausible, not sure if it make sense to add another row for dm_id*)
-
 |column name|data type|details| 
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
 |`body`|`string`|not null|
-|`channel_id`|`integer`|not null, indexed| 
-|`user_id`|`integer`|not null, indexed|
+|`channel_id`|`integer`|not null, indexed, foreign key| 
+|`user_id`|`integer`|not null, indexed, foreign key|
 |`created_at`|`datetime`|not null|
 |`updated_at`|`datetime`|not null|
 
@@ -87,8 +72,8 @@
 |column name|data type|details| 
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
-|`user_id`|`integer`| not null, indexed| 
-|`workspace_id`|`integer`| not null, indexed| 
+|`user_id`|`integer`| not null, indexed, foreign key| 
+|`workspace_id`|`integer`| not null, indexed, foreign key| 
 |`created_at`|`datetime`|not null|
 |`updated_at`|`datetime`|not null|
 
@@ -100,22 +85,17 @@
 
 
 
-### `user_dms` 
-(*however, without another table, we won't be able to tell which users are in which dm's, not necessary for channels because all channels in a workspace will be available to all of the users*)
-
+### `user_channels` 
 |column name|data type|details| 
 |:---------:|:-------:|-----|
 |`id`|`integer`| not null, primary key|
-|`workspace_id`|`integer`|not null, index|
-|`user_id`|`integer`| not null, indexed| 
-|`dm_id`|`integer`| not null, indexed| 
+|`user_id`|`integer`| not null, indexed, foreign key| 
+|`channel_id`|`integer`| not null, indexed| 
 |`created_at`|`datetime`|not null|
 |`updated_at`|`datetime`|not null|
 
-* `workspace_id` references `workspaces` (*need this to know which workspace this dm belongs to, maybe?*)
 * `user_id` references `users` 
-* `dm_id` references `direct_messages` 
-* index on `workspace_id`
-* index on `[:user_id, :dm_id], unique: true` 
+* `channel_id` references `channels` 
+* index on `[:user_id, :channel_id], unique: true` 
 * index on `user_id` 
-* index on `dm_id` 
+* index on `channel_id` 
