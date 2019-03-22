@@ -99,7 +99,7 @@
     },
     errors: {
         login: ["Incorrect username or password"],
-        channel: ["Channel description cannot be blank]
+        channel: ["Channel description cannot be blank"]
     },
     session: {
         currentUserId: 2
