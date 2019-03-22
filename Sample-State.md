@@ -1,4 +1,4 @@
-## Default State
+## Sample State
 
 `{
     entities: {
