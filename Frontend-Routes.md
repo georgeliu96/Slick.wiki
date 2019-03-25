@@ -18,6 +18,7 @@ The main component, defined by routes in `App`, will be rendered next to our `Si
         * `WorkspaceIndexItem` (*possibly go in the sidebar component*)
 * `/workspace/:workspaceId` 
     * `ChannelIndex`
+
         *`ChannelIndexItem`
 * `/channel/:channelId` 
     * `ChannelMessagesIndex` 
