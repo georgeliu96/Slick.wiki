@@ -6,6 +6,8 @@
         * (Main Component) 
 
 The main component, defined by routes in `App`, will be rendered next to our `Sidebar`
+
+* `/`
     * `SplashPage` 
 * `/login`
     * `NewSessionForm`
