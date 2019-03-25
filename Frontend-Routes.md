@@ -15,7 +15,7 @@ The main component, defined by routes in `App`, will be rendered next to our `Si
     * `NewUserForm` 
 * `/feed`
     * `WorkspaceIndex` 
-        * `WorkspaceIndexItem` (*possibly go in a new sidebar component*)
+        * `WorkspaceIndexItem` (*possibly go in the sidebar component*)
 * `/workspace/:workspaceId` 
     * `ChannelIndex` 
         *`ChannelIndexItem`
