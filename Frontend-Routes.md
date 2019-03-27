@@ -11,6 +11,7 @@ The main component, defined by routes in `App`, will be rendered next to our `Si
     * `SplashPage` 
 * `/get_started` 
     * `CreateWorkspaceForm`
+    * `JoinWorkspaceForm`
 * `/login`
     * `NewSessionForm`
 * `/signup`
