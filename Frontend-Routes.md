@@ -9,6 +9,8 @@ The main component, defined by routes in `App`, will be rendered next to our `Si
 
 * `/`
     * `SplashPage` 
+* `/get_started` 
+    * `CreateWorkspaceForm`
 * `/login`
     * `NewSessionForm`
 * `/signup`
@@ -19,7 +21,7 @@ The main component, defined by routes in `App`, will be rendered next to our `Si
 * `/workspace/:workspaceId` 
     * `ChannelIndex`
         * `ChannelIndexItem`
-* `/channel/:channelId` 
+* `/messages/:channelId` 
     * `ChannelMessagesIndex` 
         * `ChannelMessagesIndexItem`
     * `Message Form`
