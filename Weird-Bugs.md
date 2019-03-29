@@ -1,0 +1,1 @@
+* When doing the `handleSubmit` for, VS Code auto-imported App from `app.jsx` and `App.cable` would return null
